@@ -31,18 +31,18 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
 
 | Language | Install |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases/download/v0.1.0/hitechcloud-storage-0.1.0.tgz` |
 | Python 3.10+ | `pip install "hitechcloud-storage @ git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-storage-sdk/go@v0.1.0` |
-| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk"}` to `repositories`, then `composer require hitechcloud/storage-sdk:^0.1` |
+| PHP 8.1+ | `composer require hitechcloud/storage-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/storage-sdk)) |
 | Java 17+ | download `hitechcloud-storage-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-storage:0.1.0` once published) |
 | C# / .NET 8 | download `HiTechCloud.Storage.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Storage` once published) |
 | Ruby 3.1+ | `gem "hitechcloud-storage", git: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
-| Rust (stable) | `hitechcloud-storage = { git = "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag = "v0.1.0" }` |
+| Rust (stable) | `cargo add hitechcloud-storage` ([crates.io](https://crates.io/crates/hitechcloud-storage)) |
 
 ## Quick start
 

@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Storage. Async (Tokio + reqwest with rustls); 
 
 ```toml
 [dependencies]
-hitechcloud-storage = { git = "https://github.com/hitechcloudvn/hitechcloud-storage-sdk" }
+hitechcloud-storage = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
