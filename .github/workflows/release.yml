@@ -73,12 +73,10 @@ jobs:
       - name: Kotlin jars
         working-directory: kotlin
         run: gradle --no-daemon assemble && cp build/libs/hitechcloud-storage-kotlin-*.jar ../artifacts/
-      - uses: dart-lang/setup-dart@v1
-        with:
-          sdk: stable
       - name: Dart package archive
         working-directory: dart
-        run: dart pub get && tar --exclude=.dart_tool -czf ../artifacts/hitechcloud_storage-0.2.1.tar.gz .
+        # .tgz, not .tar.gz: the PyPI job uploads artifacts/*.tar.gz as the Python sdist
+        run: tar --exclude=.dart_tool --exclude=pubspec.lock -czf ../artifacts/hitechcloud_storage-0.2.1-dart.tgz .
       - uses: actions/upload-artifact@v4
         with:
           name: packages
