@@ -21,10 +21,10 @@ const String envKey = "HITECHCLOUD_TOKEN";
 const String envSecret = "HITECHCLOUD_SECRET";
 
 /// SDK version.
-const String sdkVersion = '0.2.0';
+const String sdkVersion = '0.2.1';
 
 /// Default User-Agent.
-const String userAgent = 'hitechcloud-storage-dart/0.2.0';
+const String userAgent = 'hitechcloud-storage-dart/0.2.1';
 
 const Set<int> _retryableStatus = {429, 502, 503, 504};
 final RegExp _codePattern = RegExp(r'^[a-z][a-z0-9_.-]*$');

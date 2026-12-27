@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-27
+
+### Fixed
+- Some packages in the v0.2.0 tag still carried version 0.1.0 (package metadata, User-Agent, generated headers), so release assets did not match the install commands. Every package is now versioned 0.2.1; the code is otherwise unchanged.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

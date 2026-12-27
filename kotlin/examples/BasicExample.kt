@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_TOKEN.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-storage-kotlin:0.2.0.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-storage-kotlin:0.2.1.
 package vn.hitechcloud.kotlin.storage.examples
 
 import kotlinx.coroutines.runBlocking

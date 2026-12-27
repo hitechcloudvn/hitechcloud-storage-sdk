@@ -12,7 +12,7 @@ dependencies:
     git:
       url: https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git
       path: dart
-      ref: v0.2.0
+      ref: v0.2.1
 ```
 
 From pub.dev (once publishing is switched on): `dart pub add hitechcloud_storage` or `flutter pub add hitechcloud_storage`.

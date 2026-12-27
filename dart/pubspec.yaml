@@ -1,6 +1,6 @@
 name: hitechcloud_storage
 description: Official Dart SDK for HiTechCloud Storage (pure Dart, works with Flutter on every platform). Bounded retries, typed errors.
-version: 0.2.0
+version: 0.2.1
 homepage: https://developers.hitechcloud.vn/sdk
 repository: https://github.com/hitechcloudvn/hitechcloud-storage-sdk
 issue_tracker: https://github.com/hitechcloudvn/hitechcloud-storage-sdk/issues
