@@ -29,18 +29,18 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 ## Cài đặt
 
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases); việc đăng lên npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io đã chuẩn bị sẵn và sẽ bật khi có token registry.
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems đã chuẩn bị sẵn và sẽ bật khi có token registry.
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases/download/v0.1.0/hitechcloud-storage-0.1.0.tgz` |
 | Python 3.10+ | `pip install "hitechcloud-storage @ git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-storage-sdk/go@v0.1.0` |
-| PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk"}` vào `repositories`, rồi `composer require hitechcloud/storage-sdk:^0.1` |
+| PHP 8.1+ | `composer require hitechcloud/storage-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/storage-sdk)) |
 | Java 17+ | tải `hitechcloud-storage-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-storage:0.1.0` khi đã đăng) |
 | C# / .NET 8 | tải `HiTechCloud.Storage.0.1.0.nupkg` trong release (`dotnet add package HiTechCloud.Storage` khi đã đăng) |
 | Ruby 3.1+ | `gem "hitechcloud-storage", git: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
-| Rust (stable) | `hitechcloud-storage = { git = "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag = "v0.1.0" }` |
+| Rust (stable) | `cargo add hitechcloud-storage` ([crates.io](https://crates.io/crates/hitechcloud-storage)) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 
