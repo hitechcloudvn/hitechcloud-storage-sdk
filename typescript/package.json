@@ -1,0 +1,34 @@
+{
+  "name": "hitechcloud-storage",
+  "version": "0.1.0",
+  "description": "Official TypeScript/JavaScript SDK for HiTechCloud Storage",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint . && tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test build/test/*.test.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["hitechcloud", "storage", "sdk", "api"],
+  "author": "HiTechCloud <support@hitechcloud.vn>",
+  "license": "MIT",
+  "homepage": "https://developers.hitechcloud.vn/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git",
+    "directory": "typescript"
+  },
+  "bugs": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.18.0"
+  }
+}

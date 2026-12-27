@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+vendor/
+target/
+bin/
+obj/
+*.egg-info/
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.phpunit.cache/
+.phpunit.result.cache
+composer.lock
+Cargo.lock
+Gemfile.lock
+*.gem
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*

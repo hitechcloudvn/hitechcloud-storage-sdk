@@ -1,0 +1,41 @@
+{
+    "name": "hitechcloud/storage-sdk",
+    "description": "Official PHP SDK for HiTechCloud Storage",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["hitechcloud", "storage", "sdk", "api"],
+    "homepage": "https://developers.hitechcloud.vn/sdk",
+    "authors": [
+        {"name": "HiTechCloud", "email": "support@hitechcloud.vn"}
+    ],
+    "support": {
+        "issues": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk/issues",
+        "source": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk",
+        "docs": "https://developers.hitechcloud.vn/sdk"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "HiTechCloud\\Storage\\": "php/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HiTechCloud\\Storage\\Tests\\": "php/tests/"
+        }
+    },
+    "archive": {
+        "exclude": ["/typescript", "/python", "/go", "/java", "/csharp", "/ruby", "/rust", "/.github"]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

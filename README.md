@@ -1,0 +1,128 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
+# HiTechCloud Storage SDK
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Manage vStorage, Cloud Object Storage (S3), file storage, HA-NAS and backup services through the User API: S3 buckets and keys, usage and service lifecycle per product.
+
+Official SDKs for **HiTechCloud Storage** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 20 endpoints in 2 groups, all generated from one manifest so every language behaves the same.
+
+| | |
+|---|---|
+| API base URL | `https://api.hitechcloud.vn/api` |
+| Authentication | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Portal (keys, settings) | <https://my.hitechcloud.vn> |
+| Documentation | <https://developers.hitechcloud.vn/user-api> |
+| Products | [/cloud-backup-center](https://hitechcloud.vn/cloud-backup-center), [/cloud-object-storage](https://hitechcloud.vn/cloud-object-storage), [/enterprise-file-storage](https://hitechcloud.vn/enterprise-file-storage), [/ha-nas](https://hitechcloud.vn/ha-nas), [/vstorage](https://hitechcloud.vn/vstorage) |
+| Laravel package | [hitechcloudvn/hitechcloud-storage-laravel](https://github.com/hitechcloudvn/hitechcloud-storage-laravel) |
+
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_API_URL` | Base URL (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
+
+## Install
+
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases); registry publishing (npm, PyPI, Packagist, Maven Central, NuGet, RubyGems, crates.io) is prepared and switched on once the registry tokens are configured.
+
+| Language | Install |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases/download/v0.1.0/hitechcloud-storage-0.1.0.tgz` |
+| Python 3.9+ | `pip install "hitechcloud-storage @ git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk@v0.1.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-storage-sdk/go@v0.1.0` |
+| PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-storage-sdk"}` to `repositories`, then `composer require hitechcloud/storage-sdk:^0.1` |
+| Java 17+ | download `hitechcloud-storage-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-storage:0.1.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Storage.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Storage` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-storage", git: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `hitechcloud-storage = { git = "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag = "v0.1.0" }` |
+
+## Quick start
+
+**TypeScript**
+
+```ts
+import { Storage } from "hitechcloud-storage";
+
+const client = new Storage({ apiKey: process.env.HITECHCLOUD_TOKEN });
+const result = await client.services.service();
+```
+
+**Python**
+
+```python
+from hitechcloud_storage import Storage
+
+client = Storage()  # reads HITECHCLOUD_* from the environment
+result = client.services.service()
+```
+
+**Go**
+
+```go
+client, err := storage.NewClient(storage.Options{}) // reads HITECHCLOUD_*
+result, err := client.Services.Service(ctx)
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+
+## Products
+
+Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python) or `ServicesByProduct(ctx, key)` (Go); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
+
+| Key | Product | Portal categories |
+|---|---|---|
+| `vstorage` | [vStorage](https://hitechcloud.vn/vstorage) | `vstorage` |
+| `cloud-object-storage` | [Cloud Object Storage](https://hitechcloud.vn/cloud-object-storage) | `cloud-object-storage`, `object-storage-s3-hn01` |
+| `enterprise-file-storage` | [Enterprise File Storage](https://hitechcloud.vn/enterprise-file-storage) | `enterprise-file-storage` |
+| `ha-nas` | [HA-NAS](https://hitechcloud.vn/ha-nas) | `ha-nas` |
+| `backup` | [Cloud Backup Center](https://hitechcloud.vn/cloud-backup-center) | `backup-service` |
+
+## Endpoints
+
+| Group | Method | Path | Description |
+|---|---|---|---|
+| `services` | GET | `/service` | List services |
+| `services` | GET | `/service/{id}` | Service details |
+| `services` | GET | `/service/{id}/methods` | List service methods |
+| `services` | POST | `/service/{id}/cancel` | Cancel Service **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/label` | Service label |
+| `services` | POST | `/service/{id}/label` | Change service label |
+| `services` | POST | `/service/{id}/renew` | Manual Service Renew **(real, billable or irreversible)** |
+| `services` | GET | `/service/{id}/cycle` | List Billing Cycle |
+| `services` | POST | `/service/{id}/cycle` | Change Billing Cycle |
+| `cephS3` | GET | `/service/{id}/s3` | S3 Connection Info |
+| `cephS3` | GET | `/service/{id}/s3/credentials` | S3 Credentials |
+| `cephS3` | GET | `/service/{id}/s3/usage` | S3 Usage |
+| `cephS3` | GET | `/service/{id}/s3/metrics` | S3 Metrics |
+| `cephS3` | GET | `/service/{id}/s3/buckets` | List Buckets |
+| `cephS3` | POST | `/service/{id}/s3/buckets` | Create Bucket |
+| `cephS3` | DELETE | `/service/{id}/s3/buckets/{bucket}` | Delete Bucket **(real, billable or irreversible)** |
+| `cephS3` | GET | `/service/{id}/s3/subusers` | List Sub-users |
+| `cephS3` | POST | `/service/{id}/s3/subusers` | Create Sub-user |
+| `cephS3` | DELETE | `/service/{id}/s3/subusers/{subuser}` | Delete Sub-user **(real, billable or irreversible)** |
+| `cephS3` | POST | `/service/{id}/s3/key` | Rotate Secret Key |
+
+Call any other path with the generic `request` method of each client.
+
+## Errors
+
+HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error": ["<code>"]}`.
+## Development
+
+The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
+
+## Related
+
+[HiTechCloud User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk) · [CLI](https://github.com/hitechcloudvn/hitechcloud-cli) · [Developer docs](https://developers.hitechcloud.vn/sdk) · [Customer MCP](https://developers.hitechcloud.vn/mcp-khach-hang)
+
+## License
+
+[MIT](LICENSE)

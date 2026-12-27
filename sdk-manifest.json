@@ -1,0 +1,385 @@
+{
+  "key": "storage",
+  "title": "HiTechCloud Storage",
+  "summary_en": "Manage vStorage, Cloud Object Storage (S3), file storage, HA-NAS and backup services through the User API: S3 buckets and keys, usage and service lifecycle per product.",
+  "summary_vi": "Quản lý vStorage, Cloud Object Storage (S3), lưu trữ tệp, HA-NAS và sao lưu qua User API: bucket và khoá S3, dung lượng, vòng đời dịch vụ theo sản phẩm.",
+  "products": [
+    "/cloud-backup-center",
+    "/cloud-object-storage",
+    "/enterprise-file-storage",
+    "/ha-nas",
+    "/vstorage"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "vstorage",
+      "title": "vStorage",
+      "page": "/vstorage",
+      "categories": [
+        "vstorage"
+      ]
+    },
+    {
+      "key": "cloud-object-storage",
+      "title": "Cloud Object Storage",
+      "page": "/cloud-object-storage",
+      "categories": [
+        "cloud-object-storage",
+        "object-storage-s3-hn01"
+      ]
+    },
+    {
+      "key": "enterprise-file-storage",
+      "title": "Enterprise File Storage",
+      "page": "/enterprise-file-storage",
+      "categories": [
+        "enterprise-file-storage"
+      ]
+    },
+    {
+      "key": "ha-nas",
+      "title": "HA-NAS",
+      "page": "/ha-nas",
+      "categories": [
+        "ha-nas"
+      ]
+    },
+    {
+      "key": "backup",
+      "title": "Cloud Backup Center",
+      "page": "/cloud-backup-center",
+      "categories": [
+        "backup-service"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "s3Info",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3",
+      "summary_en": "S3 Connection Info",
+      "summary_vi": "S3 Connection Info",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3Credentials",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3/credentials",
+      "summary_en": "S3 Credentials",
+      "summary_vi": "S3 Credentials",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3Usage",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3/usage",
+      "summary_en": "S3 Usage",
+      "summary_vi": "S3 Usage",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3Metrics",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3/metrics",
+      "summary_en": "S3 Metrics",
+      "summary_vi": "S3 Metrics",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3Buckets",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3/buckets",
+      "summary_en": "List Buckets",
+      "summary_vi": "List Buckets",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3BucketCreate",
+      "group": "cephS3",
+      "method": "POST",
+      "path": "/service/{id}/s3/buckets",
+      "summary_en": "Create Bucket",
+      "summary_vi": "Create Bucket",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "s3BucketDelete",
+      "group": "cephS3",
+      "method": "DELETE",
+      "path": "/service/{id}/s3/buckets/{bucket}",
+      "summary_en": "Delete Bucket",
+      "summary_vi": "Delete Bucket",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "s3Subusers",
+      "group": "cephS3",
+      "method": "GET",
+      "path": "/service/{id}/s3/subusers",
+      "summary_en": "List Sub-users",
+      "summary_vi": "List Sub-users",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "s3SubuserCreate",
+      "group": "cephS3",
+      "method": "POST",
+      "path": "/service/{id}/s3/subusers",
+      "summary_en": "Create Sub-user",
+      "summary_vi": "Create Sub-user",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "s3SubuserDelete",
+      "group": "cephS3",
+      "method": "DELETE",
+      "path": "/service/{id}/s3/subusers/{subuser}",
+      "summary_en": "Delete Sub-user",
+      "summary_vi": "Delete Sub-user",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "s3RotateKey",
+      "group": "cephS3",
+      "method": "POST",
+      "path": "/service/{id}/s3/key",
+      "summary_en": "Rotate Secret Key",
+      "summary_vi": "Rotate Secret Key",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    }
+  ]
+}
