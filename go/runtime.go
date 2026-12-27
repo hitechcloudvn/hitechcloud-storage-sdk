@@ -37,7 +37,7 @@ const (
 	EnvKey    = "HITECHCLOUD_TOKEN"
 	EnvSecret = "HITECHCLOUD_SECRET"
 	// Version of this SDK.
-	Version = "0.2.0"
+	Version = "0.2.1"
 	// UserAgent sent with every request.
 	UserAgent = "hitechcloud-storage-go/" + Version
 )

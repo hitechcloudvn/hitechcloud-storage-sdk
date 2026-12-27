@@ -21,7 +21,7 @@ final class Transport
     public const ENV_URL = 'HITECHCLOUD_API_URL';
     public const ENV_KEY = 'HITECHCLOUD_TOKEN';
     public const ENV_SECRET = 'HITECHCLOUD_SECRET';
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.2.1';
     public const USER_AGENT = 'hitechcloud-storage-php/' . self::VERSION;
     private const RETRYABLE_STATUS = [429, 502, 503, 504];
 

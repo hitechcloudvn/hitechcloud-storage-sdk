@@ -21,7 +21,7 @@ DEFAULT_BASE_URL = "https://api.hitechcloud.vn/api"
 ENV_URL = "HITECHCLOUD_API_URL"
 ENV_KEY = "HITECHCLOUD_TOKEN"
 ENV_SECRET = "HITECHCLOUD_SECRET"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 USER_AGENT = f"hitechcloud-storage-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 

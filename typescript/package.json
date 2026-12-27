@@ -1,6 +1,6 @@
 {
   "name": "hitechcloud-storage",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Official TypeScript/JavaScript SDK for HiTechCloud Storage",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
