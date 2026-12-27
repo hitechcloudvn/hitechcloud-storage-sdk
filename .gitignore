@@ -18,6 +18,13 @@ composer.lock
 Cargo.lock
 Gemfile.lock
 *.gem
+.gradle/
+.kotlin/
+.build/
+.swiftpm/
+Package.resolved
+.dart_tool/
+pubspec.lock
 .idea/
 .vscode/
 .DS_Store

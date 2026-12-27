@@ -1,6 +1,6 @@
 # HiTechCloud Storage — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-storage:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-storage:0.2.0` (Java 17+).
 
 ```java
 StorageClient client = ClientOptions.builder()
