@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to release (e.g. v0.1.0)'
+        description: 'Existing tag to release (e.g. v0.2.0)'
         required: true
 
 permissions:
@@ -63,6 +63,22 @@ jobs:
       - name: Rust crate
         working-directory: rust
         run: cargo package --allow-dirty --no-verify && cp target/package/hitechcloud-storage-*.crate ../artifacts/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Kotlin jars
+        working-directory: kotlin
+        run: gradle --no-daemon assemble && cp build/libs/hitechcloud-storage-kotlin-*.jar ../artifacts/
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Dart package archive
+        working-directory: dart
+        run: dart pub get && tar --exclude=.dart_tool -czf ../artifacts/hitechcloud_storage-0.2.0.tar.gz .
       - uses: actions/upload-artifact@v4
         with:
           name: packages
@@ -86,9 +102,9 @@ jobs:
           body: |
             ## HiTechCloud Storage SDK ${{ env.TAG }}
 
-            **English**: SDKs in typescript, python, go, php, java, csharp, ruby, rust. Install: [README](https://github.com/hitechcloudvn/hitechcloud-storage-sdk#install). Changes: [CHANGELOG.md](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/blob/main/CHANGELOG.md).
+            **English**: SDKs in typescript, python, go, php, java, csharp, ruby, rust, kotlin, swift, dart. Install: [README](https://github.com/hitechcloudvn/hitechcloud-storage-sdk#install). Changes: [CHANGELOG.md](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/blob/main/CHANGELOG.md).
 
-            **Tiếng Việt**: SDK cho typescript, python, go, php, java, csharp, ruby, rust. Hướng dẫn cài: [README.vi.md](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/blob/main/README.vi.md).
+            **Tiếng Việt**: SDK cho typescript, python, go, php, java, csharp, ruby, rust, kotlin, swift, dart. Hướng dẫn cài: [README.vi.md](https://github.com/hitechcloudvn/hitechcloud-storage-sdk/blob/main/README.vi.md).
 
   npm:
     needs: release

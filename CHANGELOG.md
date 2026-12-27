@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-27
+
+### Added
+- Kotlin, Swift, Dart SDKs with the same runtime behaviour as the other languages (configuration, bounded retries honouring `Retry-After`, typed errors), unit tests against a mocked HTTP server for every endpoint, an example and a README each.
+- Kotlin (`vn.hitechcloud:hitechcloud-storage-kotlin`): JVM 8+ and Android, coroutines, kotlinx.serialization, OkHttp; published to GitHub Packages on every release, Maven Central once its secrets exist.
+- Swift (`HiTechCloudStorage`): Swift Package Manager straight from the git tag (`Package.swift` at the repository root), async/await on URLSession, iOS 15+, macOS 12+, tvOS 15+, watchOS 8+ and Linux.
+- Dart (`hitechcloud_storage`): pure Dart on the `http` package, usable from Flutter on every platform; pub.dev publishing is prepared (automated publishing via OIDC).
+- CI jobs: Gradle on JDK 17 and 21, Swift on macOS and Linux, `dart analyze` and `dart test` on the stable SDK.
+
+### Changed
+- Every package of this repository is versioned 0.2.0.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
