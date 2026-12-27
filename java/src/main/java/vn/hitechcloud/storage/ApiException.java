@@ -14,7 +14,7 @@ public class ApiException extends RuntimeException {
     private final int status;
     private final String code;
     private final transient JsonNode body;
-    private final Map<String, String> headers;
+    private final transient Map<String, String> headers;
 
     public ApiException(String message, int status, JsonNode body, Map<String, String> headers, Throwable cause) {
         super(message, cause);
