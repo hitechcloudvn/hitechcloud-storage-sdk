@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to release (e.g. v0.2.1)'
+        description: 'Existing tag to release (e.g. v0.3.0)'
         required: true
 
 permissions:
@@ -76,7 +76,7 @@ jobs:
       - name: Dart package archive
         working-directory: dart
         # .tgz, not .tar.gz: the PyPI job uploads artifacts/*.tar.gz as the Python sdist
-        run: tar --exclude=.dart_tool --exclude=pubspec.lock -czf ../artifacts/hitechcloud_storage-0.2.1-dart.tgz .
+        run: tar --exclude=.dart_tool --exclude=pubspec.lock -czf ../artifacts/hitechcloud_storage-0.3.0-dart.tgz .
       - uses: actions/upload-artifact@v4
         with:
           name: packages

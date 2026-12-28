@@ -21,7 +21,14 @@ final class Transport
     public const ENV_URL = 'HITECHCLOUD_API_URL';
     public const ENV_KEY = 'HITECHCLOUD_TOKEN';
     public const ENV_SECRET = 'HITECHCLOUD_SECRET';
-    public const VERSION = '0.2.1';
+    /** Environment variable naming a preset (e.g. "ote") when no base URL is configured. */
+    public const ENV_ENV = 'HITECHCLOUD_ENV';
+    /** Named base URLs accepted by the baseUrl option, HITECHCLOUD_API_URL and HITECHCLOUD_ENV. */
+    public const PRESETS = [
+        'production' => 'https://api.hitechcloud.vn/api',
+        'ote' => 'https://ote.hitechcloud.vn/api',
+    ];
+    public const VERSION = '0.3.0';
     public const USER_AGENT = 'hitechcloud-storage-php/' . self::VERSION;
     private const RETRYABLE_STATUS = [429, 502, 503, 504];
 
@@ -62,7 +69,7 @@ final class Transport
      */
     public function __construct(array $options = [])
     {
-        $base = trim((string) ($options['baseUrl'] ?? self::env(self::ENV_URL) ?? self::DEFAULT_BASE_URL));
+        $base = self::resolvePreset((string) ($options['baseUrl'] ?? self::env(self::ENV_URL) ?? self::env(self::ENV_ENV) ?? self::DEFAULT_BASE_URL));
         $base = rtrim($base, '/');
         if (preg_match('#^https?://[^/]+#i', $base) !== 1) {
             throw new ConfigurationError(sprintf('Invalid base URL "%s"', $base));
@@ -87,6 +94,13 @@ final class Transport
     private static function nonEmpty(mixed $value): ?string
     {
         return \is_string($value) && trim($value) !== '' ? trim($value) : null;
+    }
+
+    /** Resolve a preset name (case-insensitive) to its base URL; any other value is returned trimmed. */
+    public static function resolvePreset(string $value): string
+    {
+        $value = trim($value);
+        return self::PRESETS[strtolower($value)] ?? $value;
     }
 
     private static function env(string $name): ?string

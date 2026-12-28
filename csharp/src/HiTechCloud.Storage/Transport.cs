@@ -16,7 +16,7 @@ namespace HiTechCloud.Storage
     /// <summary>Client configuration. Unset values fall back to HITECHCLOUD_API_URL, HITECHCLOUD_TOKEN.</summary>
     public sealed class ClientOptions
     {
-        /// <summary>API base URL.</summary>
+        /// <summary>API base URL or preset name ("production", "ote"). Falls back to HITECHCLOUD_API_URL, then HITECHCLOUD_ENV.</summary>
         public string? BaseUrl { get; set; }
         /// <summary>API key.</summary>
         public string? ApiKey { get; set; }
@@ -76,8 +76,20 @@ namespace HiTechCloud.Storage
         public const string EnvKey = "HITECHCLOUD_TOKEN";
         /// <summary>Environment variable for the API secret.</summary>
         public const string EnvSecret = "HITECHCLOUD_SECRET";
+        /// <summary>Environment variable naming a preset (e.g. "ote") when no base URL is configured.</summary>
+        public const string EnvEnv = "HITECHCLOUD_ENV";
+        /// <summary>Named base URLs accepted by <see cref="ClientOptions.BaseUrl"/>, HITECHCLOUD_API_URL and HITECHCLOUD_ENV.</summary>
+        public static readonly IReadOnlyDictionary<string, string> Presets = new Dictionary<string, string>
+        {
+            ["production"] = "https://api.hitechcloud.vn/api",
+            ["ote"] = "https://ote.hitechcloud.vn/api",
+        };
+
+        /// <summary>Resolves a preset name (case-insensitive) to its base URL; any other value is returned unchanged.</summary>
+        public static string ResolvePreset(string value) =>
+            Presets.TryGetValue(value.Trim().ToLowerInvariant(), out var url) ? url : value;
         /// <summary>SDK version.</summary>
-        public const string Version = "0.2.1";
+        public const string Version = "0.3.0";
         /// <summary>Default User-Agent.</summary>
         public const string DefaultUserAgent = "hitechcloud-storage-dotnet/" + Version;
 
@@ -98,7 +110,7 @@ namespace HiTechCloud.Storage
         public Transport(ClientOptions options)
         {
             var env = options.Environment ?? System.Environment.GetEnvironmentVariable;
-            var baseUrl = FirstNonBlank(options.BaseUrl, env(EnvUrl)) ?? DefaultBaseUrl;
+            var baseUrl = ResolvePreset(FirstNonBlank(options.BaseUrl, env(EnvUrl)) ?? FirstNonBlank(env(EnvEnv), null) ?? DefaultBaseUrl);
             baseUrl = baseUrl.Trim().TrimEnd('/');
             if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri) || (uri.Scheme != "https" && uri.Scheme != "http"))
             {

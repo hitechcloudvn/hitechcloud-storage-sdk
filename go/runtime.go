@@ -36,8 +36,10 @@ const (
 	EnvURL    = "HITECHCLOUD_API_URL"
 	EnvKey    = "HITECHCLOUD_TOKEN"
 	EnvSecret = "HITECHCLOUD_SECRET"
+	// EnvEnv names a preset (e.g. "ote") when no base URL is configured.
+	EnvEnv = "HITECHCLOUD_ENV"
 	// Version of this SDK.
-	Version = "0.2.1"
+	Version = "0.3.0"
 	// UserAgent sent with every request.
 	UserAgent = "hitechcloud-storage-go/" + Version
 )
@@ -48,12 +50,26 @@ var (
 	_ = hmac.New
 )
 
+// Presets are the named base URLs accepted by Options.BaseURL, $EnvURL and $EnvEnv.
+var Presets = map[string]string{
+	"production": "https://api.hitechcloud.vn/api",
+	"ote":        "https://ote.hitechcloud.vn/api",
+}
+
+// ResolvePreset returns the base URL of a preset name (case-insensitive); any other value is returned unchanged.
+func ResolvePreset(value string) string {
+	if u, ok := Presets[strings.ToLower(strings.TrimSpace(value))]; ok {
+		return u
+	}
+	return value
+}
+
 // Params holds request parameters (query string values or JSON body fields).
 type Params map[string]interface{}
 
 // Options configures a Client.
 type Options struct {
-	BaseURL       string        // default: $EnvURL, then DefaultBaseURL
+	BaseURL       string        // URL or preset name; default: $EnvURL, then $EnvEnv, then DefaultBaseURL
 	APIKey        string        // default: $EnvKey
 	APISecret     string        // default: $EnvSecret (request signing)
 	Timeout       time.Duration // default 30s
@@ -307,10 +323,14 @@ type Transport struct {
 }
 
 func newTransport(o Options) (*Transport, error) {
-	base := strings.TrimRight(envOr(o.BaseURL, EnvURL), "/")
-	if base == "" {
-		base = DefaultBaseURL
+	raw := envOr(o.BaseURL, EnvURL)
+	if raw == "" {
+		raw = envOr("", EnvEnv)
 	}
+	if raw == "" {
+		raw = DefaultBaseURL
+	}
+	base := strings.TrimRight(strings.TrimSpace(ResolvePreset(raw)), "/")
 	u, err := url.Parse(base)
 	if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
 		return nil, &Error{Message: fmt.Sprintf("invalid base URL %q", base)}

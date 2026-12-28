@@ -16,13 +16,29 @@ export const DEFAULT_BASE_URL = "https://api.hitechcloud.vn/api";
 export const ENV_URL = "HITECHCLOUD_API_URL";
 export const ENV_KEY = "HITECHCLOUD_TOKEN";
 export const ENV_SECRET = "HITECHCLOUD_SECRET";
-export const VERSION = "0.2.1";
+/** Environment variable naming a preset (e.g. `ote`) when no base URL is configured. */
+export const ENV_ENV = "HITECHCLOUD_ENV";
+/** Named base URLs accepted by `baseUrl`, `HITECHCLOUD_API_URL` and `HITECHCLOUD_ENV`. */
+export const PRESETS: Readonly<Record<string, string>> = {
+  production: "https://api.hitechcloud.vn/api",
+  ote: "https://ote.hitechcloud.vn/api",
+};
+
+/** Resolve a preset name (case-insensitive) to its base URL; any other value is returned unchanged. */
+export function resolvePreset(value: string): string {
+  const key = value.trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(PRESETS, key) ? (PRESETS[key] as string) : value;
+}
+export const VERSION = "0.3.0";
 export const USER_AGENT = `hitechcloud-storage-node/${VERSION}`;
 
 const RETRYABLE_STATUS: ReadonlySet<number> = new Set([429, 502, 503, 504]);
 
 export interface ClientOptions {
-  /** API base URL. Falls back to `HITECHCLOUD_API_URL`, then {@link DEFAULT_BASE_URL}. */
+  /**
+   * API base URL or preset name (`production`, `ote`).
+   * Falls back to `HITECHCLOUD_API_URL`, then `HITECHCLOUD_ENV`, then {@link DEFAULT_BASE_URL}.
+   */
   baseUrl?: string;
   /** API key (`hbuat_... personal access token or JWT`). Falls back to `HITECHCLOUD_TOKEN`. */
   apiKey?: string;
@@ -252,7 +268,7 @@ export class Transport {
   readonly nonce: () => string;
 
   constructor(options: ClientOptions = {}) {
-    let base = (options.baseUrl ?? envValue(ENV_URL) ?? DEFAULT_BASE_URL).trim();
+    let base = resolvePreset(options.baseUrl ?? envValue(ENV_URL) ?? envValue(ENV_ENV) ?? DEFAULT_BASE_URL).trim();
     while (base.endsWith("/")) base = base.slice(0, -1);
     if (!/^https?:\/\//i.test(base)) throw new ConfigurationError(`Invalid base URL "${base}"`);
     this.baseUrl = base;

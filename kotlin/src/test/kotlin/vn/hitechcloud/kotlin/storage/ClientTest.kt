@@ -330,6 +330,20 @@ class ClientTest {
     }
 
     @Test
+    fun resolvesBaseUrlPresets() {
+        val unused = object : HttpEngine {
+            override suspend fun execute(request: HttpRequest): HttpResponse = throw AssertionError("unexpected request")
+        }
+        fun base(baseUrl: String?, env: Map<String, String>) =
+            Storage(ClientOptions(baseUrl = baseUrl, environment = env, engine = unused)).transport.baseUrl
+        assertEquals("https://ote.hitechcloud.vn/api", base("ote", emptyMap()))
+        assertEquals("https://api.hitechcloud.vn/api", base("Production", emptyMap()))
+        assertEquals("https://ote.hitechcloud.vn/api", base(null, mapOf(ENV_ENV to "ote")))
+        assertEquals("https://api.hitechcloud.vn/api", base(null, mapOf(ENV_ENV to "ote", ENV_URL to "production")))
+        assertFailsWith<ConfigurationException> { base("staging", emptyMap()) }
+    }
+
+    @Test
     fun parsesRetryAfterDates() {
         val now = 1_767_225_600_000L // 2026-01-01T00:00:00Z
         assertEquals(10.0, parseRetryAfter("Thu, 01 Jan 2026 00:00:10 GMT", now))

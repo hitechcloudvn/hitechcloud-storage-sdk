@@ -312,4 +312,14 @@ class ClientTest {
         StorageClient c = ClientOptions.builder().sender(new Fake()).environment(Map.of("HITECHCLOUD_API_URL", "https://example.test/base/")).build();
         assertEquals("https://example.test/base", c.transport().getBaseUrl());
     }
+
+    @Test
+    void baseUrlPresets() {
+        Map<String, String> none = Map.of();
+        assertEquals("https://ote.hitechcloud.vn/api", ClientOptions.builder().sender(new Fake()).environment(none).baseUrl("ote").build().transport().getBaseUrl());
+        assertEquals("https://api.hitechcloud.vn/api", ClientOptions.builder().sender(new Fake()).environment(none).baseUrl("Production").build().transport().getBaseUrl());
+        assertEquals("https://ote.hitechcloud.vn/api", ClientOptions.builder().sender(new Fake()).environment(Map.of("HITECHCLOUD_ENV", "ote")).build().transport().getBaseUrl());
+        assertEquals("https://api.hitechcloud.vn/api", ClientOptions.builder().sender(new Fake()).environment(Map.of("HITECHCLOUD_ENV", "ote", "HITECHCLOUD_API_URL", "production")).build().transport().getBaseUrl());
+        assertThrows(ApiException.ConfigurationException.class, () -> ClientOptions.builder().sender(new Fake()).environment(none).baseUrl("staging").build());
+    }
 }

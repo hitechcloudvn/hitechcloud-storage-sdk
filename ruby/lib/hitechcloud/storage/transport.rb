@@ -14,6 +14,13 @@ module HiTechCloudStorage
   ENV_URL = "HITECHCLOUD_API_URL"
   ENV_KEY = "HITECHCLOUD_TOKEN"
   ENV_SECRET = "HITECHCLOUD_SECRET"
+  # Environment variable naming a preset (e.g. "ote") when no base URL is configured.
+  ENV_ENV = "HITECHCLOUD_ENV"
+  # Named base URLs accepted by base_url:, HITECHCLOUD_API_URL and HITECHCLOUD_ENV.
+  PRESETS = {
+    "production" => "https://api.hitechcloud.vn/api",
+    "ote" => "https://ote.hitechcloud.vn/api"
+  }.freeze
   USER_AGENT = "hitechcloud-storage-ruby/#{VERSION}"
 
   # Helpers shared by the transport and the generated client.
@@ -168,7 +175,9 @@ module HiTechCloudStorage
     def self.resolve_base_url(value, env = ENV)
       raw = value.to_s.strip
       raw = env[ENV_URL].to_s.strip if raw.empty?
+      raw = env[ENV_ENV].to_s.strip if raw.empty?
       raw = DEFAULT_BASE_URL if raw.empty?
+      raw = PRESETS.fetch(raw.downcase, raw)
       base = raw.sub(%r{/+\z}, "")
       unless base.match?(%r{\Ahttps?://[^/]+}i)
         raise ConfigurationError, "invalid base URL #{base.inspect}"

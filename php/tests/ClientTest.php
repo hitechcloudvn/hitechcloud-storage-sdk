@@ -317,4 +317,21 @@ final class ClientTest extends TestCase
             putenv(Transport::ENV_URL);
         }
     }
+
+    public function testBaseUrlPresets(): void
+    {
+        self::assertSame('https://ote.hitechcloud.vn/api', (new Transport(['baseUrl' => 'ote']))->baseUrl);
+        self::assertSame('https://api.hitechcloud.vn/api', (new Transport(['baseUrl' => 'Production']))->baseUrl);
+        putenv(Transport::ENV_ENV . '=ote');
+        try {
+            self::assertSame('https://ote.hitechcloud.vn/api', (new Transport())->baseUrl);
+            putenv(Transport::ENV_URL . '=production');
+            self::assertSame('https://api.hitechcloud.vn/api', (new Transport())->baseUrl);
+        } finally {
+            putenv(Transport::ENV_ENV);
+            putenv(Transport::ENV_URL);
+        }
+        $this->expectException(\HiTechCloud\Storage\Exception\ConfigurationError::class);
+        new Transport(['baseUrl' => 'staging']);
+    }
 }

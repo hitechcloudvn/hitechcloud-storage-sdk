@@ -30,6 +30,7 @@ pub use runtime::{
     ResponseType, SendError, Transport, DEFAULT_BASE_URL, ENV_KEY, ENV_SECRET, ENV_URL, USER_AGENT,
     VERSION,
 };
+pub use runtime::{resolve_preset, ENV_ENV, PRESETS};
 
 /// Decoded JSON value returned by most endpoints.
 pub use serde_json::Value;

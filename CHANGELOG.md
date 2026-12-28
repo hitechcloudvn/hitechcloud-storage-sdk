@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-29
+
+### Added
+- Base URL presets: `production` (https://api.hitechcloud.vn/api, default) and `ote` (https://ote.hitechcloud.vn/api), the User API OTE sandbox. The base URL option and `HITECHCLOUD_API_URL` accept a preset name; `HITECHCLOUD_ENV=ote` selects the sandbox when no base URL is set (same names as `hitechcloud-sdk` v2 and `hitechcloud-cli`). Every language exposes the preset table and a resolver.
+- README section on OTE: real data read-only, simulated writes with ids 700000000–799999999, `POST /ote/reset`, `GET /ote/state`, <https://ote.hitechcloud.vn/docs>.
+
+### Changed
+- Every package of this repository is versioned 0.3.0. A value that is neither a preset name nor an http(s) URL is still rejected as an invalid base URL.
+
 ## [0.2.1] - 2026-12-27
 
 ### Fixed

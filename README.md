@@ -22,12 +22,33 @@ Official SDKs for **HiTechCloud Storage** in 11 languages: TypeScript, Python, G
 
 | Environment variable | Meaning |
 |---|---|
-| `HITECHCLOUD_API_URL` | Base URL (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_API_URL` | Base URL or preset name (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_ENV` | Preset used when no base URL is set: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
 | `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
 
 Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
 
 > Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
+
+## OTE sandbox
+
+`ote` (https://ote.hitechcloud.vn/api) is the Operational Test Environment of the User API. Sign in with your own my.hitechcloud.vn credentials or token: read endpoints return your real data, read-only; every write (orders, payments, renewals, cancellations, DNS and infrastructure actions) is simulated in a private sandbox with ids 700000000–799999999 and never touches your real account. Reset the sandbox with `POST /ote/reset` and inspect it with `GET /ote/state` (that is `https://ote.hitechcloud.vn/api/ote/reset` and `/ote/state`); responses carry `X-HiTechCloud-Environment: ote`. Reference: <https://ote.hitechcloud.vn/docs>.
+
+Select it with `HITECHCLOUD_ENV=ote` (or `HITECHCLOUD_API_URL=ote`), or in code:
+
+| Language | Option |
+|---|---|
+| TypeScript | `new Storage({ baseUrl: "ote" })` |
+| Python | `Storage(base_url="ote")` |
+| Go | `storage.NewClient(storage.Options{BaseURL: "ote"})` |
+| PHP | `new StorageClient(['baseUrl' => 'ote'])` |
+| Java | `ClientOptions.builder().baseUrl("ote").build()` |
+| C# | `new StorageClient(new ClientOptions { BaseUrl = "ote" })` |
+| Ruby | `HiTechCloudStorage::Client.new(base_url: "ote")` |
+| Rust | `Options { base_url: Some("ote".into()), ..Default::default() }` |
+| Kotlin | `Storage(ClientOptions(baseUrl = "ote"))` |
+| Swift | `Storage(options: ClientOptions(baseURL: "ote"))` |
+| Dart | `Storage(ClientOptions(baseUrl: 'ote'))` |
 
 ## Install
 
@@ -35,17 +56,17 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases/download/v0.2.1/hitechcloud-storage-0.2.1.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-storage @ git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk@v0.2.1#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-storage-sdk/go@v0.2.1` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-storage-sdk/releases/download/v0.3.0/hitechcloud-storage-0.3.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-storage @ git+https://github.com/hitechcloudvn/hitechcloud-storage-sdk@v0.3.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-storage-sdk/go@v0.3.0` |
 | PHP 8.1+ | `composer require hitechcloud/storage-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/storage-sdk)) |
-| Java 17+ | download `hitechcloud-storage-0.2.1.jar` from the release (Maven `vn.hitechcloud:hitechcloud-storage:0.2.1` once published) |
-| C# / .NET 8 | download `HiTechCloud.Storage.0.2.1.nupkg` from the release (`dotnet add package HiTechCloud.Storage` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-storage", git: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag: "v0.2.1", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-storage-0.3.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-storage:0.3.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Storage.0.3.0.nupkg` from the release (`dotnet add package HiTechCloud.Storage` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-storage", git: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk", tag: "v0.3.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-storage` ([crates.io](https://crates.io/crates/hitechcloud-storage)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-storage-kotlin:0.2.1")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git", from: "0.2.1")`, product `HiTechCloudStorage` |
-| Dart 3.3+ / Flutter | `hitechcloud_storage: {git: {url: https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_storage` once on pub.dev) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-storage-kotlin:0.3.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git", from: "0.3.0")`, product `HiTechCloudStorage` |
+| Dart 3.3+ / Flutter | `hitechcloud_storage: {git: {url: https://github.com/hitechcloudvn/hitechcloud-storage-sdk.git, path: dart, ref: v0.3.0}}` (`dart pub add hitechcloud_storage` once on pub.dev) |
 
 ## Quick start
 

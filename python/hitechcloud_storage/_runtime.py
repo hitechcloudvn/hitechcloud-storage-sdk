@@ -21,7 +21,21 @@ DEFAULT_BASE_URL = "https://api.hitechcloud.vn/api"
 ENV_URL = "HITECHCLOUD_API_URL"
 ENV_KEY = "HITECHCLOUD_TOKEN"
 ENV_SECRET = "HITECHCLOUD_SECRET"
-VERSION = "0.2.1"
+# Environment variable naming a preset (e.g. "ote") when no base URL is configured.
+ENV_ENV = "HITECHCLOUD_ENV"
+# Named base URLs accepted by base_url, HITECHCLOUD_API_URL and HITECHCLOUD_ENV.
+PRESETS: Dict[str, str] = {
+    "production": "https://api.hitechcloud.vn/api",
+    "ote": "https://ote.hitechcloud.vn/api",
+}
+
+
+def resolve_preset(value: str) -> str:
+    """Resolve a preset name (case-insensitive) to its base URL; any other value is returned unchanged."""
+    return PRESETS.get(value.strip().lower(), value)
+
+
+VERSION = "0.3.0"
 USER_AGENT = f"hitechcloud-storage-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 
@@ -236,7 +250,7 @@ class Transport:
         clock: Callable[[], float] = time.time,
         nonce: Optional[Callable[[], str]] = None,
     ) -> None:
-        base = (base_url or _env(ENV_URL) or DEFAULT_BASE_URL).strip().rstrip("/")
+        base = resolve_preset(base_url or _env(ENV_URL) or _env(ENV_ENV) or DEFAULT_BASE_URL).strip().rstrip("/")
         if not re.match(r"^https?://", base, re.I):
             raise ConfigurationError(f'Invalid base URL "{base}"')
         self.base_url = base

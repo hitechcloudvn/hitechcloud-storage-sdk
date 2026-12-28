@@ -297,6 +297,18 @@ void main() {
       expect(c.transport.basePath, '/base');
     });
 
+    test('resolves base URL presets', () {
+      String base(String? url, Map<String, String> env) =>
+          Storage(ClientOptions(baseUrl: url, environment: env, httpClient: mock([], <http.Request>[])))
+              .transport
+              .baseUrl;
+      expect(base('ote', const {}), "https://ote.hitechcloud.vn/api");
+      expect(base('Production', const {}), "https://api.hitechcloud.vn/api");
+      expect(base(null, const {envEnv: 'ote'}), "https://ote.hitechcloud.vn/api");
+      expect(base(null, const {envEnv: 'ote', envUrl: 'production'}), "https://api.hitechcloud.vn/api");
+      expect(() => base('staging', const {}), throwsA(isA<ConfigurationException>()));
+    });
+
     test('parses Retry-After dates', () {
       final now = DateTime.utc(2026);
       expect(parseRetryAfter('Thu, 01 Jan 2026 00:00:10 GMT', now), 10);

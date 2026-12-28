@@ -14,10 +14,22 @@ public enum SDKInfo {
     public static let envKey = "HITECHCLOUD_TOKEN"
     /// Environment variable holding the API secret.
     public static let envSecret = "HITECHCLOUD_SECRET"
+    /// Environment variable naming a preset (e.g. `ote`) when no base URL is configured.
+    public static let envEnv = "HITECHCLOUD_ENV"
+    /// Named base URLs accepted by ``ClientOptions/baseURL``, `HITECHCLOUD_API_URL` and `HITECHCLOUD_ENV`.
+    public static let presets: [String: String] = [
+        "production": "https://api.hitechcloud.vn/api",
+        "ote": "https://ote.hitechcloud.vn/api",
+    ]
+
+    /// Resolves a preset name (case-insensitive) to its base URL; any other value is returned unchanged.
+    public static func resolvePreset(_ value: String) -> String {
+        presets[value.trimmingCharacters(in: .whitespaces).lowercased()] ?? value
+    }
     /// SDK version.
-    public static let version = "0.2.1"
+    public static let version = "0.3.0"
     /// Default User-Agent.
-    public static let userAgent = "hitechcloud-storage-swift/0.2.1"
+    public static let userAgent = "hitechcloud-storage-swift/0.3.0"
 }
 
 /// Request handed to an ``HTTPTransport``.
@@ -278,7 +290,8 @@ public func parseBody(_ data: Data) -> JSONValue? {
 
 /// Client configuration. Every value is optional.
 public struct ClientOptions: Sendable {
-    /// API base URL. Falls back to `HITECHCLOUD_API_URL`, then ``SDKInfo/defaultBaseURL``.
+    /// API base URL or preset name (``SDKInfo/presets``). Falls back to `HITECHCLOUD_API_URL`, then `HITECHCLOUD_ENV`,
+    /// then ``SDKInfo/defaultBaseURL``.
     public var baseURL: String?
     /// API key (`hbuat_... personal access token or JWT`). Falls back to `HITECHCLOUD_TOKEN`.
     public var apiKey: String?
@@ -399,7 +412,8 @@ public final class Transport: Sendable {
 
     public init(options: ClientOptions = ClientOptions()) throws {
         let environment = options.environment ?? ProcessInfo.processInfo.environment
-        var base = (options.baseURL ?? envValue(environment, SDKInfo.envURL) ?? SDKInfo.defaultBaseURL).trimmingCharacters(in: .whitespaces)
+        let configured = options.baseURL ?? envValue(environment, SDKInfo.envURL) ?? envValue(environment, SDKInfo.envEnv)
+        var base = SDKInfo.resolvePreset(configured ?? SDKInfo.defaultBaseURL).trimmingCharacters(in: .whitespaces)
         while base.hasSuffix("/") { base.removeLast() }
         guard base.range(of: "^https?://", options: [.regularExpression, .caseInsensitive]) != nil else {
             throw APIError(kind: .configuration, message: "Invalid base URL \"\(base)\"")

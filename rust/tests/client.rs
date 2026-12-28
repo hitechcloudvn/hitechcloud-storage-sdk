@@ -443,3 +443,30 @@ fn base_url_from_environment() {
     assert!(resolve_base_url(Some("ftp://x"), |_| None).is_err());
     assert!(USER_AGENT.starts_with("hitechcloud-storage-rust/"));
 }
+
+#[test]
+fn base_url_presets() {
+    assert_eq!(
+        resolve_base_url(Some("ote"), |_| None).unwrap(),
+        "https://ote.hitechcloud.vn/api"
+    );
+    assert_eq!(
+        resolve_base_url(Some("Production"), |_| None).unwrap(),
+        "https://api.hitechcloud.vn/api"
+    );
+    let env = |name: &str| (name == ENV_ENV).then(|| "ote".to_string());
+    assert_eq!(
+        resolve_base_url(None, env).unwrap(),
+        "https://ote.hitechcloud.vn/api"
+    );
+    let env = |name: &str| match name {
+        ENV_URL => Some("production".to_string()),
+        ENV_ENV => Some("ote".to_string()),
+        _ => None,
+    };
+    assert_eq!(
+        resolve_base_url(None, env).unwrap(),
+        "https://api.hitechcloud.vn/api"
+    );
+    assert!(resolve_base_url(Some("staging"), |_| None).is_err());
+}

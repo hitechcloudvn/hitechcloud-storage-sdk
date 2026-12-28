@@ -48,11 +48,23 @@ const val ENV_KEY: String = "HITECHCLOUD_TOKEN"
 /** Environment variable holding the API secret. */
 const val ENV_SECRET: String = "HITECHCLOUD_SECRET"
 
+/** Environment variable naming a preset (e.g. `ote`) when no base URL is configured. */
+const val ENV_ENV: String = "HITECHCLOUD_ENV"
+
+/** Named base URLs accepted by [ClientOptions.baseUrl], `HITECHCLOUD_API_URL` and `HITECHCLOUD_ENV`. */
+val PRESETS: Map<String, String> = mapOf(
+    "production" to "https://api.hitechcloud.vn/api",
+    "ote" to "https://ote.hitechcloud.vn/api",
+)
+
+/** Resolves a preset name (case-insensitive) to its base URL; any other value is returned unchanged. */
+fun resolvePreset(value: String): String = PRESETS[value.trim().lowercase()] ?: value
+
 /** SDK version. */
-const val VERSION: String = "0.2.1"
+const val VERSION: String = "0.3.0"
 
 /** Default User-Agent. */
-const val USER_AGENT: String = "hitechcloud-storage-kotlin/0.2.1"
+const val USER_AGENT: String = "hitechcloud-storage-kotlin/0.3.0"
 
 private val RETRYABLE_STATUS = setOf(429, 502, 503, 504)
 private val CODE_PATTERN = Regex("^[a-z][a-z0-9_.-]*$")
@@ -123,7 +135,7 @@ class OkHttpEngine(private val client: OkHttpClient) : HttpEngine {
 
 /** Client configuration. Every value is optional. */
 class ClientOptions(
-    /** API base URL. Falls back to `HITECHCLOUD_API_URL`, then [DEFAULT_BASE_URL]. */
+    /** API base URL or preset name ([PRESETS]). Falls back to `HITECHCLOUD_API_URL`, then `HITECHCLOUD_ENV`, then [DEFAULT_BASE_URL]. */
     val baseUrl: String? = null,
     /** API key (`hbuat_... personal access token or JWT`). Falls back to `HITECHCLOUD_TOKEN`. */
     val apiKey: String? = null,
@@ -395,7 +407,9 @@ class Transport(options: ClientOptions = ClientOptions()) {
 
     init {
         val environment = options.environment ?: System.getenv()
-        var base = (options.baseUrl ?: envValue(environment, ENV_URL) ?: DEFAULT_BASE_URL).trim()
+        var base = resolvePreset(
+            options.baseUrl ?: envValue(environment, ENV_URL) ?: envValue(environment, ENV_ENV) ?: DEFAULT_BASE_URL,
+        ).trim()
         while (base.endsWith("/")) base = base.dropLast(1)
         if (!ABSOLUTE_URL.containsMatchIn(base)) throw ConfigurationException("Invalid base URL \"$base\"")
         baseUrl = base
