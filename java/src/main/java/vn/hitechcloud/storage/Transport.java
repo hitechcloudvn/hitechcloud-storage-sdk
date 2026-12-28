@@ -42,7 +42,13 @@ public final class Transport {
     public static final String ENV_URL = "HITECHCLOUD_API_URL";
     public static final String ENV_KEY = "HITECHCLOUD_TOKEN";
     public static final String ENV_SECRET = "HITECHCLOUD_SECRET";
-    public static final String VERSION = "0.2.1";
+    /** Environment variable naming a preset (e.g. {@code ote}) when no base URL is configured. */
+    public static final String ENV_ENV = "HITECHCLOUD_ENV";
+    /** Named base URLs accepted by {@code baseUrl}, {@value #ENV_URL} and {@value #ENV_ENV}. */
+    public static final Map<String, String> PRESETS = Map.of(
+            "production", "https://api.hitechcloud.vn/api",
+            "ote", "https://ote.hitechcloud.vn/api");
+    public static final String VERSION = "0.3.0";
     public static final String USER_AGENT = "hitechcloud-storage-java/" + VERSION;
     static final ObjectMapper JSON = new ObjectMapper();
     private static final Set<Integer> RETRYABLE = Set.of(429, 502, 503, 504);
@@ -77,7 +83,7 @@ public final class Transport {
 
     Transport(ClientOptions o) {
         Map<String, String> env = o.environment != null ? o.environment : System.getenv();
-        String base = firstNonBlank(o.baseUrl, env.get(ENV_URL), DEFAULT_BASE_URL).trim();
+        String base = resolvePreset(firstNonBlank(o.baseUrl, env.get(ENV_URL), firstNonBlank(env.get(ENV_ENV), null, DEFAULT_BASE_URL))).trim();
         while (base.endsWith("/")) base = base.substring(0, base.length() - 1);
         URI uri;
         try {
@@ -110,6 +116,12 @@ public final class Transport {
     }
 
     public String getBaseUrl() { return baseUrl; }
+
+    /** Resolve a preset name (case-insensitive) to its base URL; any other value is returned unchanged. */
+    public static String resolvePreset(String value) {
+        String url = PRESETS.get(value.trim().toLowerCase(Locale.ROOT));
+        return url != null ? url : value;
+    }
 
     private static String firstNonBlank(String a, String b, String fallback) {
         if (a != null && !a.isBlank()) return a.trim();

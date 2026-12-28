@@ -11,6 +11,7 @@ import pytest
 from hitechcloud_storage import (
     ApiError,
     AuthenticationError,
+    ConfigurationError,
     ConflictError,
     NotFoundError,
     RateLimitError,
@@ -303,6 +304,18 @@ def test_error_mapping(status: int, body: Any, kind: type) -> None:
 def test_env_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HITECHCLOUD_API_URL", "https://example.test/base/")
     assert Transport().base_url == "https://example.test/base"
+
+
+def test_base_url_presets(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("HITECHCLOUD_API_URL", raising=False)
+    assert Transport(base_url="ote").base_url == "https://ote.hitechcloud.vn/api"
+    assert Transport(base_url="Production").base_url == "https://api.hitechcloud.vn/api"
+    monkeypatch.setenv("HITECHCLOUD_ENV", "ote")
+    assert Transport().base_url == "https://ote.hitechcloud.vn/api"
+    monkeypatch.setenv("HITECHCLOUD_API_URL", "production")
+    assert Transport().base_url == "https://api.hitechcloud.vn/api"
+    with pytest.raises(ConfigurationError):
+        Transport(base_url="staging")
 
 
 def test_services_by_product() -> None:

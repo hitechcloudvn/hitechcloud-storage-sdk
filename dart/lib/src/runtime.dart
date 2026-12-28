@@ -20,11 +20,23 @@ const String envKey = "HITECHCLOUD_TOKEN";
 /// Environment variable holding the API secret.
 const String envSecret = "HITECHCLOUD_SECRET";
 
+/// Environment variable naming a preset (e.g. `ote`) when no base URL is configured.
+const String envEnv = "HITECHCLOUD_ENV";
+
+/// Named base URLs accepted by [ClientOptions.baseUrl], `HITECHCLOUD_API_URL` and `HITECHCLOUD_ENV`.
+const Map<String, String> presets = {
+  "production": "https://api.hitechcloud.vn/api",
+  "ote": "https://ote.hitechcloud.vn/api",
+};
+
+/// Resolves a preset name (case-insensitive) to its base URL; any other value is returned unchanged.
+String resolvePreset(String value) => presets[value.trim().toLowerCase()] ?? value;
+
 /// SDK version.
-const String sdkVersion = '0.2.1';
+const String sdkVersion = '0.3.0';
 
 /// Default User-Agent.
-const String userAgent = 'hitechcloud-storage-dart/0.2.1';
+const String userAgent = 'hitechcloud-storage-dart/0.3.0';
 
 const Set<int> _retryableStatus = {429, 502, 503, 504};
 final RegExp _codePattern = RegExp(r'^[a-z][a-z0-9_.-]*$');
@@ -262,7 +274,8 @@ class ClientOptions {
     this.nonce,
   });
 
-  /// API base URL. Falls back to `HITECHCLOUD_API_URL`, then [defaultBaseUrl].
+  /// API base URL or preset name ([presets]). Falls back to `HITECHCLOUD_API_URL`, then `HITECHCLOUD_ENV`,
+  /// then [defaultBaseUrl].
   final String? baseUrl;
 
   /// API key (`hbuat_... personal access token or JWT`). Falls back to `HITECHCLOUD_TOKEN`.
@@ -361,7 +374,11 @@ class RawResponse {
 class Transport {
   factory Transport([ClientOptions options = const ClientOptions()]) {
     final environment = options.environment ?? env.platformEnvironment();
-    var base = (options.baseUrl ?? _envValue(environment, envUrl) ?? defaultBaseUrl).trim();
+    var base = resolvePreset(options.baseUrl ??
+            _envValue(environment, envUrl) ??
+            _envValue(environment, envEnv) ??
+            defaultBaseUrl)
+        .trim();
     while (base.endsWith('/')) {
       base = base.substring(0, base.length - 1);
     }

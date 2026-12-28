@@ -18,10 +18,26 @@ pub const ENV_URL: &str = "HITECHCLOUD_API_URL";
 pub const ENV_KEY: &str = "HITECHCLOUD_TOKEN";
 /// Environment variable for the API secret.
 pub const ENV_SECRET: &str = "HITECHCLOUD_SECRET";
+/// Environment variable naming a preset (e.g. `ote`) when no base URL is configured.
+pub const ENV_ENV: &str = "HITECHCLOUD_ENV";
+/// Named base URLs accepted by `Options::base_url`, `HITECHCLOUD_API_URL` and `HITECHCLOUD_ENV`.
+pub const PRESETS: &[(&str, &str)] = &[
+    ("production", "https://api.hitechcloud.vn/api"),
+    ("ote", "https://ote.hitechcloud.vn/api"),
+];
+
+/// Resolve a preset name (case-insensitive) to its base URL; any other value is returned unchanged.
+pub fn resolve_preset(value: &str) -> String {
+    let key = value.trim().to_ascii_lowercase();
+    PRESETS
+        .iter()
+        .find(|(name, _)| *name == key)
+        .map_or_else(|| value.to_string(), |(_, url)| (*url).to_string())
+}
 /// SDK version.
-pub const VERSION: &str = "0.2.1";
+pub const VERSION: &str = "0.3.0";
 /// Default User-Agent.
-pub const USER_AGENT: &str = concat!("hitechcloud-storage-rust/", "0.2.1");
+pub const USER_AGENT: &str = concat!("hitechcloud-storage-rust/", "0.3.0");
 
 /// Request parameters (query string values or JSON body fields).
 pub type Params = Map<String, Value>;
@@ -395,7 +411,8 @@ pub(crate) fn apply_call_options(r: &mut RequestOptions, opts: CallOptions, requ
     let _ = (opts.idempotency_key, require_key);
 }
 
-/// Resolve the base URL: explicit value, then the environment lookup, then the default.
+/// Resolve the base URL: explicit value, then `HITECHCLOUD_API_URL`, then `HITECHCLOUD_ENV`, then the default;
+/// preset names are mapped to their URL.
 pub fn resolve_base_url(
     value: Option<&str>,
     env: impl Fn(&str) -> Option<String>,
@@ -404,7 +421,9 @@ pub fn resolve_base_url(
         .map(str::to_string)
         .filter(|v| !v.trim().is_empty())
         .or_else(|| env(ENV_URL).filter(|v| !v.trim().is_empty()))
+        .or_else(|| env(ENV_ENV).filter(|v| !v.trim().is_empty()))
         .unwrap_or_else(|| DEFAULT_BASE_URL.to_string());
+    let raw = resolve_preset(&raw);
     let base = raw.trim().trim_end_matches('/').to_string();
     let lower = base.to_ascii_lowercase();
     if !(lower.starts_with("https://") || lower.starts_with("http://"))

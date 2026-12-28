@@ -233,4 +233,13 @@ class ClientTest < Minitest::Test
     assert_raises(M::ConfigurationError) { M::Transport.resolve_base_url("ftp://x", {}) }
     assert M::USER_AGENT.start_with?("hitechcloud-storage-ruby/")
   end
+
+  def test_base_url_presets
+    assert_equal "https://ote.hitechcloud.vn/api", M::Transport.resolve_base_url("ote", {})
+    assert_equal "https://api.hitechcloud.vn/api", M::Transport.resolve_base_url("Production", {})
+    assert_equal "https://ote.hitechcloud.vn/api", M::Transport.resolve_base_url(nil, { M::ENV_ENV => "ote" })
+    assert_equal "https://api.hitechcloud.vn/api",
+                 M::Transport.resolve_base_url(nil, { M::ENV_ENV => "ote", M::ENV_URL => "production" })
+    assert_raises(M::ConfigurationError) { M::Transport.resolve_base_url("staging", {}) }
+  end
 end

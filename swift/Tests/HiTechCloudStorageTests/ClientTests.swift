@@ -341,6 +341,17 @@ final class ClientTests: XCTestCase {
         XCTAssertEqual(client.transport.basePath, "/base")
     }
 
+    func testResolvesBaseURLPresets() throws {
+        func base(_ url: String?, _ env: [String: String]) throws -> String {
+            try Storage(options: ClientOptions(baseURL: url, transport: MockTransport([]), environment: env)).transport.baseURL
+        }
+        XCTAssertEqual(try base("ote", [:]), "https://ote.hitechcloud.vn/api")
+        XCTAssertEqual(try base("Production", [:]), "https://api.hitechcloud.vn/api")
+        XCTAssertEqual(try base(nil, [SDKInfo.envEnv: "ote"]), "https://ote.hitechcloud.vn/api")
+        XCTAssertEqual(try base(nil, [SDKInfo.envEnv: "ote", SDKInfo.envURL: "production"]), "https://api.hitechcloud.vn/api")
+        XCTAssertThrowsError(try base("staging", [:]))
+    }
+
     func testParsesRetryAfterDates() {
         let now = Date(timeIntervalSince1970: 1_767_225_600) // 2026-01-01T00:00:00Z
         XCTAssertEqual(parseRetryAfter("Thu, 01 Jan 2026 00:00:10 GMT", now: now), 10)

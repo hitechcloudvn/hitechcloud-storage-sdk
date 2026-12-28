@@ -540,3 +540,25 @@ func TestEnvBaseURL(t *testing.T) {
 		t.Fatalf("base = %s", c.Transport.BaseURL)
 	}
 }
+
+func TestBaseURLPresets(t *testing.T) {
+	t.Setenv(EnvURL, "")
+	t.Setenv(EnvEnv, "")
+	for in, want := range map[string]string{"ote": "https://ote.hitechcloud.vn/api", "Production": "https://api.hitechcloud.vn/api"} {
+		c, err := NewClient(Options{BaseURL: in})
+		if err != nil || c.Transport.BaseURL != want {
+			t.Fatalf("%s: base = %v, err = %v", in, c, err)
+		}
+	}
+	t.Setenv(EnvEnv, "ote")
+	if c, err := NewClient(Options{}); err != nil || c.Transport.BaseURL != "https://ote.hitechcloud.vn/api" {
+		t.Fatalf("env: %v %v", c, err)
+	}
+	t.Setenv(EnvURL, "production")
+	if c, err := NewClient(Options{}); err != nil || c.Transport.BaseURL != "https://api.hitechcloud.vn/api" {
+		t.Fatalf("env url: %v %v", c, err)
+	}
+	if _, err := NewClient(Options{BaseURL: "staging"}); err == nil {
+		t.Fatal("unknown preset accepted")
+	}
+}
