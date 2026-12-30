@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-storage-sdk-vi.pptx) · [PDF](hitechcloud-s
 | --- | --- |
 | Mọi dự án dùng chung một khoá S3 | Mỗi dự án có người dùng phụ và khoá riêng |
 | Chỉ biết hết dung lượng khi tải lên bị lỗi | Dung lượng và số liệu kiểm tra được mỗi ngày |
-| Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
 | Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Quản lý dịch vụ quanh dữ liệu

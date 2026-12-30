@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-storage-sdk-en.pptx) · [PDF](hitechcloud-sto
 | --- | --- |
 | One S3 key is shared by every project | Each project gets a sub-user with its own key |
 | The quota is noticed when uploads fail | Usage and metrics can be checked every day |
-| The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
 | Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## Manage the service around your data
